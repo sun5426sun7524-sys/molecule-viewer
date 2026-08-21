@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>분자구조 뷰어</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>분자구조 뷰어</h1>
+      <p class="sub">물질의 영문 이름(또는 자주 쓰는 물질명은 한글로도)을 입력하면 골격구조 · 구조식 · 루이스 구조를 보여줍니다.</p>
+    </header>
+
+    <form id="searchForm" class="search-box">
+      <div class="input-wrap">
+        <input type="text" id="nameInput" placeholder="예: ethanol, glucose, acetic acid, water" autocomplete="off" autofocus>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </div>
+      <button type="submit">검색</button>
+    </form>
+    <div class="examples">
+      예시:
+      <button type="button" class="chip" data-name="water">water</button>
+      <button type="button" class="chip" data-name="ethanol">ethanol</button>
+      <button type="button" class="chip" data-name="acetic acid">acetic acid</button>
+      <button type="button" class="chip" data-name="glucose">glucose</button>
+      <button type="button" class="chip" data-name="caffeine">caffeine</button>
+      <button type="button" class="chip" data-name="propan-2-ol">propan-2-ol</button>
+    </div>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="result" class="result" hidden>
+      <div class="result-header">
+        <h2 id="resName"></h2>
+        <div class="meta">
+          <span id="resFormula" class="badge"></span>
+          <span id="resMw" class="badge"></span>
+          <span id="resCid" class="badge muted"></span>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card card-wide">
+          <div class="card-head">
+            <h3>골격구조 (Skeletal structure)</h3>
+            <div class="img-actions">
+              <button type="button" class="icon-btn" data-action="download" data-target="skeletalOut" data-filename="skeletal-structure">다운로드</button>
+              <button type="button" class="icon-btn" data-action="copy" data-target="skeletalOut">이미지 복사</button>
+            </div>
+          </div>
+          <div class="card-body img-body">
+            <div id="skeletalOut" class="depict-out"></div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-head">
+            <h3>구조식 (Structural formula)</h3>
+            <div class="card-head-actions">
+              <div class="mode-toggle" data-mode-target="structuralOut">
+                <button type="button" class="mode-btn" data-style="default">기본</button>
+                <button type="button" class="mode-btn active" data-style="bold">굵게</button>
+              </div>
+              <div class="img-actions">
+                <button type="button" class="icon-btn" data-action="download" data-target="structuralOut" data-filename="structural-formula">다운로드</button>
+                <button type="button" class="icon-btn" data-action="copy" data-target="structuralOut">이미지 복사</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body img-body">
+            <div id="structuralOut" class="depict-out"></div>
+          </div>
+        </div>
+
+        <div class="card card-wide">
+          <div class="card-head">
+            <h3>루이스 구조 (Lewis structure)</h3>
+            <div class="card-head-actions">
+              <div class="mode-toggle" data-mode-target="lewisOut">
+                <button type="button" class="mode-btn" data-style="default">기본</button>
+                <button type="button" class="mode-btn active" data-style="bold">굵게</button>
+              </div>
+              <div class="img-actions">
+                <button type="button" class="icon-btn" data-action="download" data-target="lewisOut" data-filename="lewis-structure">다운로드</button>
+                <button type="button" class="icon-btn" data-action="copy" data-target="lewisOut">이미지 복사</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-body img-body">
+            <div id="lewisOut" class="depict-out"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="raw">
+        <summary>원본 데이터 (SMILES 등)</summary>
+        <div id="rawData"></div>
+      </details>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
